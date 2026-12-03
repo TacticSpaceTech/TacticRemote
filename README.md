@@ -41,8 +41,8 @@ It is built for developers who want to stay close to AI coding sessions without 
 | Web App | 1.14 | Available at [app.tacticremote.com](https://app.tacticremote.com) |
 | Mac app | 1.16.0, build 37 | Signed, notarized universal app; built-in runtime |
 | Windows app | 1.16.0 | Unsigned; updates install manually |
-| npm CLI | 1.15.0 | macOS and Linux, ARM64 and x64 |
-| Homebrew | 1.15.0 | Same compiled platform hosts; requires the updated tap |
+| npm CLI | 1.16.0 | [npm package](https://www.npmjs.com/package/tacticremote) for macOS and Linux, ARM64 and x64 |
+| Homebrew | 1.16.0 | [Homebrew formula](https://github.com/TacticSpaceTech/homebrew-tap/blob/main/Formula/tacticremote.rb) for macOS and Linux, ARM64 and x64 |
 
 Private preview and public sharing are separate choices. Sharing requires the explicit review/consent step and is offered only where OpenAI services are available. Review does not establish that an application is secure; do not share credentials, customer records or administrative tools.
 
@@ -136,8 +136,8 @@ Protect sessions with Face ID or Touch ID
 
 | Method | Platform | Command |
 |--------|----------|---------|
-| **npx** | Mac / Linux | `npx tacticremote@1.15.0` |
-| **Homebrew** | Mac / Linux | `brew install TacticSpaceTech/tap/tacticremote` |
+| **npx** | Mac / Linux | `npx tacticremote@1.16.0` |
+| **Homebrew** | Mac / Linux | `brew install tacticspacetech/tap/tacticremote` |
 | **Mac App** | macOS 14.6+ | Menu bar GUI with one-click start and auto-update |
 | **Windows App** | Windows 10/11 x64 | Windows companion app |
 
@@ -148,17 +148,17 @@ Protect sessions with Face ID or Touch ID
 Install `tmux` and a supported agent CLI, complete that agent’s sign-in on the computer, then start the Mac/Linux host:
 
 ```bash
-npx tacticremote@1.15.0
+npx tacticremote@1.16.0
 ```
 
-For native Windows, use the installer below. Run the Linux npm CLI inside WSL2; there is no native win32 npm platform package.
+For native Windows, use the installer below. To use the npm CLI on Windows, run it inside WSL2.
 
 Scan the QR code with the Tactic Remote iOS app and follow the pairing prompts. For a local connection, allow local-network access and keep both devices on a reachable network.
 
 ### Options
 
 ```text
-npx tacticremote@1.15.0 [options]
+npx tacticremote@1.16.0 [options]
 
   -p, --port <n>      Port to listen on          (default: 8765)
   --path <dir>        Allowed base directory      (default: $HOME)
@@ -231,12 +231,14 @@ Windows installation notes
 <i>Windows 10/11 · 1.16.0</i><br><br>
 <a href="https://github.com/TacticSpaceTech/TacticRemote/releases/download/v1.16.0/TacticRemote-Windows-Setup-1.16.0.exe">
 <img src="https://img.shields.io/badge/Download-EXE-orange.svg?style=for-the-badge&logo=windows" width="160" alt="Download Windows Installer">
-</a>
+</a><br>
+<a href="https://github.com/TacticSpaceTech/TacticRemote/releases/download/v1.16.0/TacticRemote-Windows-Portable-1.16.0.exe">Portable (no install)</a>
 </td>
 <td align="center" width="25%">
 <b>CLI</b><br>
 <i>Mac / Linux</i><br><br>
-<code>npx tacticremote@1.15.0</code>
+<code>npx tacticremote@1.16.0</code><br>
+<a href="https://github.com/TacticSpaceTech/homebrew-tap/blob/main/Formula/tacticremote.rb">Homebrew 1.16.0</a>
 </td>
 </tr>
 </table>
@@ -250,7 +252,7 @@ Windows installation notes
 | **iOS** | 16.4 | iPhone or iPad |
 | **macOS** | 14.6 Sonoma | Mac app; supports Apple Silicon and Intel |
 | **Windows** | 10 or 11 (x64) | For Windows companion app |
-| **Linux** | Any | For CLI (`npx tacticremote@1.15.0`) |
+| **Linux** | Any | For CLI (`npx tacticremote@1.16.0`) |
 | **Node.js** | See the CLI package requirements | Included in the Mac companion; no separate Node.js installation needed for the DMG |
 | **tmux** | Latest | Required by Mac/Linux backends; auto-installed by the Mac app or Homebrew |
 | **AI coding agent CLI** | Latest | Install and sign in to at least one: Claude Code, OpenAI Codex, Sourcegraph Amp, or Factory Droid |
@@ -280,7 +282,7 @@ Relay transfers end-to-end encrypted terminal and file data. Your Agent tools co
 Connect from anywhere using a secure tunnel, without opening ports on your machine:
 
 ```bash
-npx tacticremote@1.15.0 --tunnel
+npx tacticremote@1.16.0 --tunnel
 ```
 
 The server generates a `wss://` URL automatically. Use this URL in the iOS app.
@@ -292,7 +294,7 @@ The server generates a `wss://` URL automatically. Use this URL in the iOS app.
 ### API Key Authentication
 
 ```bash
-npx tacticremote@1.15.0 --api-key "your-secure-key"
+npx tacticremote@1.16.0 --api-key "your-secure-key"
 ```
 
 Then enter the same key in the iOS app.
@@ -302,7 +304,7 @@ Then enter the same key in the iOS app.
 File operations are restricted to your home directory by default. Customize the allowed base path:
 
 ```bash
-npx tacticremote@1.15.0 --path "/Users/yourname/Projects"
+npx tacticremote@1.16.0 --path "/Users/yourname/Projects"
 ```
 
 ### Tactic Relay
