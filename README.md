@@ -17,7 +17,7 @@
 
 ---
 
-> **Tactic Remote 1.15** brings Live Screen to iPhone and iPad conversations. Update the mobile app and the Mac or Windows companion to view a connected computer and use its mouse and keyboard when the host allows remote control.
+> **Tactic Remote 1.16** brings pending agent approvals to Home. A compatible Mac or Windows companion also lets you answer simple approvals in the current conversation while watching Live Screen.
 
 ---
 
@@ -29,25 +29,24 @@ It is built for developers who want to stay close to AI coding sessions without 
 
 ---
 
-## What's New in 1.15
+## What's New in 1.16
 
-- Open Live Screen from a conversation to view a compatible Mac or Windows computer. Touch and keyboard input are available when the computer allows remote control.
-- Select and copy messages, commands, and output more easily across conversations, terminals, and workspaces.
-- More views follow your system text size, including conversations, sidebars, and Settings.
-- On Windows, approve Live Screen on the host. The sharing indicator includes a stop control, and mouse and keyboard access is enabled separately.
+- See pending approval requests under the relevant project or computer on Home.
+- Allow or deny a simple tool request from Live Screen on a compatible Mac or Windows computer.
+- Reconnect to paired computers more reliably and open new conversations directly in chat.
 
 | Component | Current version | Notes |
 | --- | --- | --- |
-| iPhone / iPad | 1.15.0 | [App Store](https://apps.apple.com/app/id6758008464). Availability may vary by storefront. |
+| iPhone / iPad | 1.16.0 | [App Store](https://apps.apple.com/app/id6758008464). Availability may vary by storefront. |
 | Web App | 1.14 | Available at [app.tacticremote.com](https://app.tacticremote.com) |
-| Mac app | 1.15.0, build 35 | Signed, notarized universal app; built-in runtime |
-| Windows app | 1.15.0 Preview | Unsigned; updates install manually |
+| Mac app | 1.16.0, build 37 | Signed, notarized universal app; built-in runtime |
+| Windows app | 1.16.0 | Unsigned; updates install manually |
 | npm CLI | 1.15.0 | macOS and Linux, ARM64 and x64 |
 | Homebrew | 1.15.0 | Same compiled platform hosts; requires the updated tap |
 
 Private preview and public sharing are separate choices. Sharing requires the explicit review/consent step and is offered only where OpenAI services are available. Review does not establish that an application is secure; do not share credentials, customer records or administrative tools.
 
-[Release notes](https://github.com/TacticSpaceTech/TacticRemote/releases/tag/v1.15.0) · [Portal design](https://tacticremote.com/blog/tactic-remote-1-13-in-detail/) · [iPhone localhost tutorial](https://tacticremote.com/blog/preview-localhost-on-iphone/)
+[Release notes](https://github.com/TacticSpaceTech/TacticRemote/releases/tag/v1.16.0) · [iPhone approval walkthrough](https://tacticremote.com/blog/review-agent-approvals-from-iphone/) · [Approval state in detail](https://tacticremote.com/blog/tactic-remote-1-16-in-detail/)
 
 
 ---
@@ -96,7 +95,7 @@ Create, switch, and manage multiple Agent sessions
 Browse your computer's file system and select project directories from iOS
 
 ### **Local & Remote Access**
-Connect on your local network, or use Tactic Relay with the current Mac companion or Windows 1.15 Preview for remote access. Advanced tunnel connections remain available.
+Connect on your local network, or use Tactic Relay with the current Mac companion or Windows 1.16 for remote access. Advanced tunnel connections remain available.
 
 ### **Push Notifications**
 Get notified when an agent completes tasks or sends hook events
@@ -140,7 +139,7 @@ Protect sessions with Face ID or Touch ID
 | **npx** | Mac / Linux | `npx tacticremote@1.15.0` |
 | **Homebrew** | Mac / Linux | `brew install TacticSpaceTech/tap/tacticremote` |
 | **Mac App** | macOS 14.6+ | Menu bar GUI with one-click start and auto-update |
-| **Windows App** (Preview) | Windows 10/11 x64 | Companion app — preview release, may have issues |
+| **Windows App** | Windows 10/11 x64 | Windows companion app |
 
 ---
 
@@ -152,7 +151,7 @@ Install `tmux` and a supported agent CLI, complete that agent’s sign-in on the
 npx tacticremote@1.15.0
 ```
 
-For native Windows, use the Preview installer below. Run the Linux npm CLI inside WSL2; there is no native win32 npm platform package.
+For native Windows, use the installer below. Run the Linux npm CLI inside WSL2; there is no native win32 npm platform package.
 
 Scan the QR code with the Tactic Remote iOS app and follow the pairing prompts. For a local connection, allow local-network access and keep both devices on a reachable network.
 
@@ -173,7 +172,7 @@ npx tacticremote@1.15.0 [options]
 
 If you prefer a graphical interface:
 
-1. **Download** the 1.15.0 DMG from [Releases](https://github.com/TacticSpaceTech/TacticRemote/releases/tag/v1.15.0) (macOS 14.6 or later)
+1. **Download** the 1.16.0 DMG from [Releases](https://github.com/TacticSpaceTech/TacticRemote/releases/tag/v1.16.0) (macOS 14.6 or later)
 2. **Install** by opening the DMG and dragging **Tactic Remote** to Applications
 3. **Launch** from Applications; a menu bar icon will appear
 4. **Start Server** from the menu bar app
@@ -192,20 +191,18 @@ The Mac app also provides:
 - Auto-start on login
 - In-app update checks
 
-### Alternative: Windows Companion App (Preview)
+### Alternative: Windows Companion App
 
-> 🟡 **Preview release.** The Windows companion is published as a preview. Most flows work, but expect rough edges compared to the Mac app and iOS app. We recommend macOS users continue using the Mac companion; we welcome bug reports from Windows users.
-
-1. **Download** the installer from [Releases](https://github.com/TacticSpaceTech/TacticRemote/releases/tag/v1.15.0): `TacticRemote-Windows-Setup-1.15.0.exe`
+1. **Download** the installer from [Releases](https://github.com/TacticSpaceTech/TacticRemote/releases/tag/v1.16.0): `TacticRemote-Windows-Setup-1.16.0.exe`
 2. **Install** by running the installer (Windows 10 or 11, x64)
 3. **Launch** Tactic Remote from the Start menu
 4. **Start Server** from the app window
 5. **Connect** from Tactic Remote on your iPhone or iPad
 
-Known limitations of the preview:
+Windows installation notes
 
-- The installer is not yet code-signed, so Windows SmartScreen may show a warning. Verify that it came from the official Tactic Remote release page before continuing.
-- Some terminal scenarios (long ConPTY sessions, complex pairings) may need restart
+- Windows may show a SmartScreen warning for the unsigned download. Download from the official release page and follow your device’s security policy.
+- The Setup installer is suitable for everyday use and upgrades. The Portable download runs without installation.
 - Auto-update is not yet enabled — new versions install manually
 - Please report issues at [the issue tracker](https://github.com/TacticSpaceTech/TacticRemote/issues)
 
@@ -224,16 +221,16 @@ Known limitations of the preview:
 </td>
 <td align="center" width="25%">
 <b>Mac App</b><br>
-<i>macOS 14.6+ · 1.15.0</i><br><br>
-<a href="https://github.com/TacticSpaceTech/TacticRemote/releases/download/v1.15.0/TacticRemote-Mac-1.15.0.dmg">
+<i>macOS 14.6+ · 1.16.0</i><br><br>
+<a href="https://github.com/TacticSpaceTech/TacticRemote/releases/download/v1.16.0/TacticRemote-Mac-1.16.0.dmg">
 <img src="https://img.shields.io/badge/Download-DMG-success.svg?style=for-the-badge&logo=apple" width="160" alt="Download DMG">
 </a>
 </td>
 <td align="center" width="25%">
-<b>Windows App</b> 🟡<br>
-<i>Windows 10/11 — Preview · 1.15.0</i><br><br>
-<a href="https://github.com/TacticSpaceTech/TacticRemote/releases/download/v1.15.0/TacticRemote-Windows-Setup-1.15.0.exe">
-<img src="https://img.shields.io/badge/Download-EXE%20(Preview)-orange.svg?style=for-the-badge&logo=windows" width="160" alt="Download Windows Installer (Preview)">
+<b>Windows App</b><br>
+<i>Windows 10/11 · 1.16.0</i><br><br>
+<a href="https://github.com/TacticSpaceTech/TacticRemote/releases/download/v1.16.0/TacticRemote-Windows-Setup-1.16.0.exe">
+<img src="https://img.shields.io/badge/Download-EXE-orange.svg?style=for-the-badge&logo=windows" width="160" alt="Download Windows Installer">
 </a>
 </td>
 <td align="center" width="25%">
@@ -252,7 +249,7 @@ Known limitations of the preview:
 |----------|----------------|-------|
 | **iOS** | 16.4 | iPhone or iPad |
 | **macOS** | 14.6 Sonoma | Mac app; supports Apple Silicon and Intel |
-| **Windows** | 10 or 11 (x64) | For Windows companion app (Preview) |
+| **Windows** | 10 or 11 (x64) | For Windows companion app |
 | **Linux** | Any | For CLI (`npx tacticremote@1.15.0`) |
 | **Node.js** | See the CLI package requirements | Included in the Mac companion; no separate Node.js installation needed for the DMG |
 | **tmux** | Latest | Required by Mac/Linux backends; auto-installed by the Mac app or Homebrew |
@@ -274,7 +271,7 @@ Ensure your iOS device and computer are on the same Wi-Fi network.
 
 ### Tactic Relay
 
-Use the current Mac companion or Windows 1.15 Preview to bind your computer to your Tactic account and enable Relay. On iPhone or iPad, sign in to the same account, select the computer, and follow the connection prompts. Keep the host computer running and online.
+Use the current Mac companion or Windows 1.16 to bind your computer to your Tactic account and enable Relay. On iPhone or iPad, sign in to the same account, select the computer, and follow the connection prompts. Keep the host computer running and online.
 
 Relay transfers end-to-end encrypted terminal and file data. Your Agent tools continue to use the credentials configured on the host computer; signing in to Tactic does not copy Agent credentials between computers.
 
