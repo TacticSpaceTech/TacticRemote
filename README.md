@@ -4,7 +4,7 @@
 
 # Tactic Remote
 
-### Control Claude Code, Codex, Amp, and Droid from your iPhone or iPad
+### Control AI coding agents from your iPhone or iPad
 
 [![iOS](https://img.shields.io/badge/iOS-16.4%2B-blue.svg?style=flat&logo=apple&logoColor=white)](https://apps.apple.com/us/app/tactic-remote-ai-coding/id6758008464)
 [![macOS](https://img.shields.io/badge/macOS-14.6%2B-green.svg?style=flat&logo=apple&logoColor=white)](https://github.com/TacticSpaceTech/TacticRemote/releases)
@@ -17,36 +17,37 @@
 
 ---
 
-> **Tactic Remote 1.16** brings pending agent approvals to Home. A compatible Mac or Windows companion also lets you answer simple approvals in the current conversation while watching Live Screen.
+> **Tactic Remote 1.17** adds task updates across your computers on Home, optional usage notifications, Antigravity CLI and OpenCode in terminal mode, and encrypted local network connections.
 
 ---
 
 ## Overview
 
-Tactic Remote brings AI coding agents to your iPhone or iPad. Run Claude Code, OpenAI Codex, Sourcegraph Amp, or Factory Droid on your computer, then monitor output, send prompts, approve blocking steps, review code changes, and keep long-running work moving from your mobile device.
+Tactic Remote brings AI coding agents to your iPhone or iPad. Run Claude Code, OpenAI Codex, Sourcegraph Amp, Factory Droid, Antigravity CLI, or OpenCode on your computer, then monitor output, send prompts, approve blocking steps, review code changes, and keep long-running work moving from your mobile device.
 
 It is built for developers who want to stay close to AI coding sessions without staying at their desk.
 
 ---
 
-## What's New in 1.16
+## What's New in 1.17
 
-- See pending approval requests under the relevant project or computer on Home.
-- Allow or deny a simple tool request from Live Screen on a compatible Mac or Windows computer.
-- Reconnect to paired computers more reliably and open new conversations directly in chat.
+- Review task updates from all connected computers on Home, and open workspace changes for a conversation.
+- Turn on usage notifications per device: a warning near the limit, a critical alert, and a notice when a previously warned period resets. Requires a compatible 1.17 computer.
+- Run Antigravity CLI and OpenCode as terminal agents. Usage tracking is not available for these two tools.
+- Local network (LAN) connections are now encrypted. Update both the app and the computer companion to 1.17, generate a new key on the computer, and scan the new QR code. Existing Tactic Relay pairings keep working across versions.
 
 | Component | Current version | Notes |
 | --- | --- | --- |
-| iPhone / iPad | 1.16.0 | [App Store](https://apps.apple.com/app/id6758008464). Availability may vary by storefront. |
-| Web App | 1.14 | Available at [app.tacticremote.com](https://app.tacticremote.com) |
-| Mac app | 1.16.0, build 37 | Signed, notarized universal app; built-in runtime |
-| Windows app | 1.16.0 | Unsigned; updates install manually |
-| npm CLI | 1.16.0 | [npm package](https://www.npmjs.com/package/tacticremote) for macOS and Linux, ARM64 and x64 |
-| Homebrew | 1.16.0 | [Homebrew formula](https://github.com/TacticSpaceTech/homebrew-tap/blob/main/Formula/tacticremote.rb) for macOS and Linux, ARM64 and x64 |
+| iPhone / iPad | 1.17.0 | [App Store](https://apps.apple.com/app/id6758008464). The desktop update ships first. Check the App Store for availability in your region. |
+| Web App | 1.17 | Available at [app.tacticremote.com](https://app.tacticremote.com) |
+| Mac app | 1.17.0, build 39 | Signed, notarized universal app; built-in runtime |
+| Windows app | 1.17.0 | Unsigned; updates install manually |
+| npm CLI | 1.17.0 | [npm package](https://www.npmjs.com/package/tacticremote) for macOS and Linux, ARM64 and x64 |
+| Homebrew | 1.17.0 | [Homebrew formula](https://github.com/TacticSpaceTech/homebrew-tap/blob/main/Formula/tacticremote.rb) for macOS and Linux, ARM64 and x64 |
 
 Private preview and public sharing are separate choices. Sharing requires the explicit review/consent step and is offered only where OpenAI services are available. Review does not establish that an application is secure; do not share credentials, customer records or administrative tools.
 
-[Release notes](https://github.com/TacticSpaceTech/TacticRemote/releases/tag/v1.16.0) · [iPhone approval walkthrough](https://tacticremote.com/blog/review-agent-approvals-from-iphone/) · [Approval state in detail](https://tacticremote.com/blog/tactic-remote-1-16-in-detail/)
+[Release notes](https://github.com/TacticSpaceTech/TacticRemote/releases/tag/v1.17.0)
 
 
 ---
@@ -95,7 +96,7 @@ Create, switch, and manage multiple Agent sessions
 Browse your computer's file system and select project directories from iOS
 
 ### **Local & Remote Access**
-Connect on your local network, or use Tactic Relay with the current Mac companion or Windows 1.16 for remote access. Advanced tunnel connections remain available.
+Connect on your local network, or use Tactic Relay with the current Mac companion or Windows 1.17 for remote access. Advanced tunnel connections remain available.
 
 ### **Push Notifications**
 Get notified when an agent completes tasks or sends hook events
@@ -136,7 +137,7 @@ Protect sessions with Face ID or Touch ID
 
 | Method | Platform | Command |
 |--------|----------|---------|
-| **npx** | Mac / Linux | `npx tacticremote@1.16.0` |
+| **npx** | Mac / Linux | `npx tacticremote@1.17.0` |
 | **Homebrew** | Mac / Linux | `brew install tacticspacetech/tap/tacticremote` |
 | **Mac App** | macOS 14.6+ | Menu bar GUI with one-click start and auto-update |
 | **Windows App** | Windows 10/11 x64 | Windows companion app |
@@ -148,7 +149,7 @@ Protect sessions with Face ID or Touch ID
 Install `tmux` and a supported agent CLI, complete that agent’s sign-in on the computer, then start the Mac/Linux host:
 
 ```bash
-npx tacticremote@1.16.0
+npx tacticremote@1.17.0
 ```
 
 For native Windows, use the installer below. To use the npm CLI on Windows, run it inside WSL2.
@@ -158,11 +159,11 @@ Scan the QR code with the Tactic Remote iOS app and follow the pairing prompts. 
 ### Options
 
 ```text
-npx tacticremote@1.16.0 [options]
+npx tacticremote@1.17.0 [options]
 
   -p, --port <n>      Port to listen on          (default: 8765)
   --path <dir>        Allowed base directory      (default: $HOME)
-  --api-key <key>     Require authentication key
+  --api-key <key>     Override the host-generated access key
   --tunnel            Enable Cloudflare Tunnel for remote access
   --no-qr             Do not show QR code
   -h, --help          Show this help
@@ -172,7 +173,7 @@ npx tacticremote@1.16.0 [options]
 
 If you prefer a graphical interface:
 
-1. **Download** the 1.16.0 DMG from [Releases](https://github.com/TacticSpaceTech/TacticRemote/releases/tag/v1.16.0) (macOS 14.6 or later)
+1. **Download** the 1.17.0 DMG from [Releases](https://github.com/TacticSpaceTech/TacticRemote/releases/tag/v1.17.0) (macOS 14.6 or later)
 2. **Install** by opening the DMG and dragging **Tactic Remote** to Applications
 3. **Launch** from Applications; a menu bar icon will appear
 4. **Start Server** from the menu bar app
@@ -193,7 +194,7 @@ The Mac app also provides:
 
 ### Alternative: Windows Companion App
 
-1. **Download** the installer from [Releases](https://github.com/TacticSpaceTech/TacticRemote/releases/tag/v1.16.0): `TacticRemote-Windows-Setup-1.16.0.exe`
+1. **Download** the installer from [Releases](https://github.com/TacticSpaceTech/TacticRemote/releases/tag/v1.17.0): `TacticRemote-Windows-Setup-1.17.0.exe`
 2. **Install** by running the installer (Windows 10 or 11, x64)
 3. **Launch** Tactic Remote from the Start menu
 4. **Start Server** from the app window
@@ -221,24 +222,24 @@ Windows installation notes
 </td>
 <td align="center" width="25%">
 <b>Mac App</b><br>
-<i>macOS 14.6+ · 1.16.0</i><br><br>
-<a href="https://github.com/TacticSpaceTech/TacticRemote/releases/download/v1.16.0/TacticRemote-Mac-1.16.0.dmg">
+<i>macOS 14.6+ · 1.17.0</i><br><br>
+<a href="https://github.com/TacticSpaceTech/TacticRemote/releases/download/v1.17.0/TacticRemote-Mac-1.17.0.dmg">
 <img src="https://img.shields.io/badge/Download-DMG-success.svg?style=for-the-badge&logo=apple" width="160" alt="Download DMG">
 </a>
 </td>
 <td align="center" width="25%">
 <b>Windows App</b><br>
-<i>Windows 10/11 · 1.16.0</i><br><br>
-<a href="https://github.com/TacticSpaceTech/TacticRemote/releases/download/v1.16.0/TacticRemote-Windows-Setup-1.16.0.exe">
+<i>Windows 10/11 · 1.17.0</i><br><br>
+<a href="https://github.com/TacticSpaceTech/TacticRemote/releases/download/v1.17.0/TacticRemote-Windows-Setup-1.17.0.exe">
 <img src="https://img.shields.io/badge/Download-EXE-orange.svg?style=for-the-badge&logo=windows" width="160" alt="Download Windows Installer">
 </a><br>
-<a href="https://github.com/TacticSpaceTech/TacticRemote/releases/download/v1.16.0/TacticRemote-Windows-Portable-1.16.0.exe">Portable (no install)</a>
+<a href="https://github.com/TacticSpaceTech/TacticRemote/releases/download/v1.17.0/TacticRemote-Windows-Portable-1.17.0.exe">Portable (no install)</a>
 </td>
 <td align="center" width="25%">
 <b>CLI</b><br>
 <i>Mac / Linux</i><br><br>
-<code>npx tacticremote@1.16.0</code><br>
-<a href="https://github.com/TacticSpaceTech/homebrew-tap/blob/main/Formula/tacticremote.rb">Homebrew 1.16.0</a>
+<code>npx tacticremote@1.17.0</code><br>
+<a href="https://github.com/TacticSpaceTech/homebrew-tap/blob/main/Formula/tacticremote.rb">Homebrew 1.17.0</a>
 </td>
 </tr>
 </table>
@@ -252,7 +253,7 @@ Windows installation notes
 | **iOS** | 16.4 | iPhone or iPad |
 | **macOS** | 14.6 Sonoma | Mac app; supports Apple Silicon and Intel |
 | **Windows** | 10 or 11 (x64) | For Windows companion app |
-| **Linux** | Any | For CLI (`npx tacticremote@1.16.0`) |
+| **Linux** | Any | For CLI (`npx tacticremote@1.17.0`) |
 | **Node.js** | See the CLI package requirements | Included in the Mac companion; no separate Node.js installation needed for the DMG |
 | **tmux** | Latest | Required by Mac/Linux backends; auto-installed by the Mac app or Homebrew |
 | **AI coding agent CLI** | Latest | Install and sign in to at least one: Claude Code, OpenAI Codex, Sourcegraph Amp, or Factory Droid |
@@ -263,17 +264,11 @@ Windows installation notes
 
 ### Local Network
 
-Default mode for home or office use.
-
-```text
-ws://192.168.1.x:8765
-```
-
-Ensure your iOS device and computer are on the same Wi-Fi network.
+For a direct connection, update both devices to 1.17 or later, join the same trusted network, and scan the pairing code on the computer. If only one device has been updated, use an existing Tactic Relay pairing until both are ready. Avoid retrying a saved LAN connection with an older client.
 
 ### Tactic Relay
 
-Use the current Mac companion or Windows 1.16 to bind your computer to your Tactic account and enable Relay. On iPhone or iPad, sign in to the same account, select the computer, and follow the connection prompts. Keep the host computer running and online.
+Use the current Mac companion or Windows 1.17 to bind your computer to your Tactic account and enable Relay. On iPhone or iPad, sign in to the same account, select the computer, and follow the connection prompts. Keep the host computer running and online.
 
 Relay transfers end-to-end encrypted terminal and file data. Your Agent tools continue to use the credentials configured on the host computer; signing in to Tactic does not copy Agent credentials between computers.
 
@@ -282,7 +277,7 @@ Relay transfers end-to-end encrypted terminal and file data. Your Agent tools co
 Connect from anywhere using a secure tunnel, without opening ports on your machine:
 
 ```bash
-npx tacticremote@1.16.0 --tunnel
+npx tacticremote@1.17.0 --tunnel
 ```
 
 The server generates a `wss://` URL automatically. Use this URL in the iOS app.
@@ -291,20 +286,18 @@ The server generates a `wss://` URL automatically. Use this URL in the iOS app.
 
 ## Security
 
-### API Key Authentication
+### Local connection keys
 
-```bash
-npx tacticremote@1.16.0 --api-key "your-secure-key"
-```
+The CLI generates a private key on first use and reuses it on restart. For a new setup, run `npx tacticremote@1.17.0` without `--api-key` and scan the QR code on your computer. Keep the code private.
 
-Then enter the same key in the iOS app.
+If you used LAN before 1.17, rotate the key after both devices are updated and scan the new code. A custom LAN key must be random and contain 32–256 printable ASCII characters without spaces. A shorter key disables direct LAN connections.
 
 ### Path Restrictions
 
 File operations are restricted to your home directory by default. Customize the allowed base path:
 
 ```bash
-npx tacticremote@1.16.0 --path "/Users/yourname/Projects"
+npx tacticremote@1.17.0 --path "/Users/yourname/Projects"
 ```
 
 ### Tactic Relay
