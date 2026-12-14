@@ -38,10 +38,10 @@ It is built for developers who want to stay close to AI coding sessions without 
 
 | Component | Current version | Notes |
 | --- | --- | --- |
-| iPhone / iPad | 1.17.0 | [App Store](https://apps.apple.com/app/id6758008464). The desktop update ships first. Check the App Store for availability in your region. |
+| iPhone / iPad | [Check the App Store](https://apps.apple.com/app/id6758008464) | The desktop update ships first. If your device still runs 1.16, use an existing Relay pairing until both devices run 1.17. |
 | Web App | 1.17 | Available at [app.tacticremote.com](https://app.tacticremote.com) |
-| Mac app | 1.17.0, build 39 | Signed, notarized universal app; built-in runtime |
-| Windows app | 1.17.0 | Unsigned; updates install manually |
+| Mac app | 1.17.0, build 39 | Signed and notarized universal app with a built-in runtime |
+| Windows app | 1.17.0 | Unsigned, manual updates |
 | npm CLI | 1.17.0 | [npm package](https://www.npmjs.com/package/tacticremote) for macOS and Linux, ARM64 and x64 |
 | Homebrew | 1.17.0 | [Homebrew formula](https://github.com/TacticSpaceTech/homebrew-tap/blob/main/Formula/tacticremote.rb) for macOS and Linux, ARM64 and x64 |
 
