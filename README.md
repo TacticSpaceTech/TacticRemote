@@ -38,10 +38,10 @@ It is built for developers who want to stay close to AI coding sessions without 
 - Messages sent to one session from two devices are no longer mixed together, and a locked Mac refuses ordinary remote input.
 - Touch requires remote control permission on the computer. Switching apps and switching desktops on a single display require Tactic Remote 1.18.1 or later for Mac with Accessibility access.
 
-| Component | Current version | Notes |
+| Component | Release version | Notes |
 | --- | --- | --- |
-| iPhone / iPad | [1.18.1](https://apps.apple.com/app/id6758008464) | Availability varies by storefront |
-| Web App | 1.18 | Available at [app.tacticremote.com](https://app.tacticremote.com) |
+| iPhone / iPad | [App Store](https://apps.apple.com/app/id6758008464) | The new gestures require iOS app version 1.18.1. Check your local App Store for availability. |
+| Web App | 1.18.1 | Available at [app.tacticremote.com](https://app.tacticremote.com) |
 | Mac app | 1.18.1, build 45 | Signed and notarized universal app with a built-in runtime |
 | Windows app | 1.18.1 | [Microsoft Store](https://apps.microsoft.com/detail/9PMTJ7GKJ772) or unsigned Setup and Portable downloads |
 | npm CLI | 1.18.1 | [npm package](https://www.npmjs.com/package/tacticremote) for macOS and Linux, ARM64 and x64 |
